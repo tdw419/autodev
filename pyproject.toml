@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autodev"
+version = "0.1.0"
+description = "Autonomous development loop -- build, audit, fix, advance"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+autodev = "autodev.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["autodev*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
